@@ -10,6 +10,7 @@ export function createUI() {
     wordArea: document.getElementById("wordArea"),
     wordDisplay: document.getElementById("wordDisplay"),
     letterTiles: document.getElementById("letterTiles"),
+    wordDefinition: document.getElementById("wordDefinition"),
     wordNote: document.getElementById("wordNote"),
     micButton: document.getElementById("micButton"),
     clearButton: document.getElementById("clearButton"),
@@ -41,6 +42,7 @@ export function createUI() {
   function clearWordDisplay() {
     elements.wordDisplay.textContent = "";
     elements.letterTiles.innerHTML = "";
+    elements.wordDefinition.textContent = "";
     elements.wordNote.textContent = "";
     elements.wordArea.hidden = true;
   }
@@ -48,9 +50,10 @@ export function createUI() {
   // Renders the word and returns the created tile elements; does not clear
   // first and does not start TTS — the caller (core/src/index.js) composes
   // this with clearWordDisplay() and tts.speakSpelling().
-  function showWord(word, note) {
+  function showWord(word, note, definition) {
     elements.wordArea.hidden = false;
     elements.wordDisplay.textContent = word;
+    elements.wordDefinition.textContent = definition ? `💡 ${definition}` : "";
     elements.wordNote.textContent = note || "";
     elements.clearButton.disabled = false;
 

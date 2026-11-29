@@ -77,7 +77,11 @@ URL and a build-free static site. Update any existing bookmarks.
 3. The app looks the word up via the free
    [dictionaryapi.dev](https://dictionaryapi.dev/) dictionary (no API key
    needed) to confirm the spelling, then displays it in large text and
-   spells it out loud one letter at a time with animated tiles.
+   spells it out loud one letter at a time with animated tiles. If the
+   dictionary has a short, plain-worded definition, it shows up underneath
+   the tiles and is read aloud after the spelling — a best-effort "kid
+   style" pick (the shortest available definition across all of the
+   word's meanings), not a guaranteed simplification.
 4. The word stays on screen — the microphone turns off automatically —
    until a grown-up or kid presses **Clear** (resets to the idle screen)
    or **Ask Another Word** (clears the word and starts listening again).
