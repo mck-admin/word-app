@@ -1,7 +1,7 @@
 import { extractQuery } from "./queryParser.js";
 import { isWordAllowed } from "./wordFilter.js";
 import { lookupWord } from "./dictionary.js";
-import { speak, stopSpeaking, cancelScheduledSpelling, speakSpelling } from "./tts.js";
+import { speak, stopSpeaking, cancelScheduledSpelling, speakSpelling, scheduleSpeech } from "./tts.js";
 import { createUI, idlePrompt } from "./ui.js";
 import { createSpeechEngine } from "./speech/speech-adapter.js";
 
@@ -25,10 +25,14 @@ export function initApp({ loadSettings, saveSettings }) {
     ui.clearWordDisplay();
   }
 
-  function showWord(word, note) {
+  function showWord(word, note, definition) {
     clearWordDisplay();
-    const tiles = ui.showWord(word, note);
-    speakSpelling(word, tiles);
+    const tiles = ui.showWord(word, note, definition);
+    const spellingMs = speakSpelling(word, tiles);
+    if (definition) {
+      // A beat after the full word is spoken, not right on top of it.
+      scheduleSpeech(definition, spellingMs + 900);
+    }
   }
 
   async function handleQuery(rawQuery) {
@@ -51,7 +55,7 @@ export function initApp({ loadSettings, saveSettings }) {
 
     if (result.found) {
       ui.setStatus("Here's your word!");
-      showWord(result.word, "");
+      showWord(result.word, "", result.definition);
     } else if (result.offline) {
       ui.setStatus("I couldn't check the dictionary, but here's what I heard!");
       showWord(candidateWord, "(couldn't reach the dictionary)");

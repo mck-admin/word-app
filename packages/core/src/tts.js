@@ -22,6 +22,14 @@ export function cancelScheduledSpelling() {
   scheduledSpellingTimers = [];
 }
 
+// Schedules speech alongside the letter-reveal timers so it gets cancelled
+// the same way (Clear, a new word arriving) instead of talking over
+// whatever comes next.
+export function scheduleSpeech(text, delayMs) {
+  const timer = setTimeout(() => speak(text), delayMs);
+  scheduledSpellingTimers.push(timer);
+}
+
 // Timer-driven on purpose: chaining speechSynthesis utterances via
 // onend is unreliable on real devices (Android Chrome in particular
 // often never fires onend for a queued utterance), which would stall
@@ -48,4 +56,6 @@ export function speakSpelling(word, tiles) {
     speak(word);
   }, letters.length * stepMs);
   scheduledSpellingTimers.push(finalTimer);
+
+  return letters.length * stepMs; // ms until the full-word speech starts
 }

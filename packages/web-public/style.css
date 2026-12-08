@@ -139,6 +139,20 @@ body {
   opacity: 1;
 }
 
+.word-definition {
+  margin-top: 20px;
+  font-size: clamp(1rem, 3vw, 1.3rem);
+  font-weight: 600;
+  color: var(--ink);
+  background: rgba(255, 255, 255, 0.6);
+  border-radius: 16px;
+  padding: 12px 18px;
+}
+
+.word-definition:empty {
+  display: none;
+}
+
 .word-note {
   margin-top: 16px;
   font-size: clamp(0.9rem, 2.5vw, 1.1rem);
@@ -373,6 +387,11 @@ body {
 
   .modal-button.secondary {
     background: #4a4560;
+    color: #f2f2f7;
+  }
+
+  .word-definition {
+    background: rgba(255, 255, 255, 0.08);
     color: #f2f2f7;
   }
 
